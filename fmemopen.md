@@ -1,5 +1,5 @@
 ### 교재의 예제코드 Link
-
+https://github.com/ggubuk97/apue/blob/master/ch5/ex5.14.c
 
 
 ### 설명
