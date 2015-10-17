@@ -12,12 +12,12 @@ main(void)
 umask(0);
 if (creat("foo", RWRWRW) < 0)
 err_sys("creat error for foo");
-umask(S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH); // 그룹 읽기 및 쓰기, 기타 읽기 및 쓰기 권한 제거
+// 그룹 읽기 및 쓰기, 기타 읽기 및 쓰기 권한 제거
+umask(S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH); 
 if (creat("bar", RWRWRW) < 0)
 err_sys("creat error for bar");
 exit(0);
 }
-
 ```
 
 ##### 실행 결과 
@@ -32,6 +32,7 @@ $ :~/apue.3e$ ls -al foo bar
 $ :~/apue.3e$ umask
 0002  // mask of its parent
 ```
+
  새 파일을 생성할때 접근 권한을 설정하려면,
  프로세스가 실행 되는 도중에 umask를 변경해야한다.
 
@@ -58,13 +59,15 @@ $ cat bar
 $ cat foo
 ```
 
-create 함수의 정의는 다음과 같다. 
+create 함수의 정의는 다음과 같다.
+
 ```
 #include <fcntl.h>
 int creat(const char *path,mode_tmode);
 Returns: file descriptor opened for write-only if OK, −1 on error
 ```
-그리고 이 함수는 open(path,O_WRONLY | O_CREAT | O_TRUNC,mode);와
+
+그리고 이 함수는 open(path,O_WRONLY | O_CREAT | O_TRUNC,mode); 와
 동일한 결과를 나타 내므로 
 
 4.9 예제 실행시 foo와 bar 파일 사이즈는
