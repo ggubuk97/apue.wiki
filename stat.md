@@ -1,7 +1,6 @@
-#### lstat vs stat
+#### stat
 
 stat : 지정된 파일에 대한 정보를 알려준다.
-
 lstat : stat와 비슷하나 symbolic link에 대한 정보를 돌려준다.
 symbolic link가 가리키는 파일이 아니라, symbolic link 자체에 대한 정보이다.
 
